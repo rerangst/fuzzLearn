@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  fuzzer:
+    build: .
+    image: fuzzing101-ex1:latest
+    container_name: fuzzing-ex1
+    privileged: true  # Required for core_pattern
+    volumes:
+      - ./output:/root/fuzzing_xpdf/out  # Persist crashes
+      - ./pdf_samples:/root/fuzzing_xpdf/pdf_examples  # Custom PDFs
+    stdin_open: true
+    tty: true
+    command: bash
